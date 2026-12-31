@@ -372,3 +372,15 @@ header { background: linear-gradient(90deg, rgba(245,179,1,.10), rgba(11,14,20,.
 .nav-links { position: absolute; inset-inline-start: 0; }
 .nav-wa { position: absolute; inset-inline-end: 0; }
 @media (max-width: 760px) { .nav-links { display: none; } }
+
+/* ---------- تسهيل لوحة التحكم ---------- */
+.admin-nav { position: sticky; top: 8px; z-index: 20; display: flex; gap: 8px;
+  overflow-x: auto; padding: 10px 2px; scrollbar-width: none; }
+.admin-nav::-webkit-scrollbar { display: none; }
+.admin-nav a { flex: none; background: var(--card); border: 1px solid var(--line);
+  color: var(--text); font-weight: 800; text-decoration: none;
+  padding: 10px 16px; border-radius: 999px; }
+.admin-nav a:active { border-color: var(--accent); color: var(--accent); }
+.offer-actions { flex-wrap: wrap; }
+.offer-actions .btn { min-height: 42px; }
+.panel { scroll-margin-top: 70px; }

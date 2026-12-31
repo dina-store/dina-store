@@ -396,11 +396,30 @@
       empty.textContent = "حصلت مشكلة في جلب العروض. اتأكدي من ربط Supabase وإعدادات الجدول.";
       return;
     }
-    list.innerHTML = "";
-    empty.hidden = offers.length > 0;
     renderGamesList();
-    offers.forEach((offer) => list.appendChild(row(offer)));
+    const filterSel = document.getElementById("offers-game-filter");
+    if (filterSel && filterSel.options.length <= 1) {
+      games.forEach((g) => {
+        const opt = document.createElement("option");
+        opt.value = g.id; opt.textContent = g.name;
+        filterSel.appendChild(opt);
+      });
+    }
+    const query = (document.getElementById("offers-search")?.value || "").trim();
+    const gameFilter = filterSel?.value || "";
+    const visible = offers.filter((o) =>
+      (!gameFilter || (o.game || "pubg-global") === gameFilter) &&
+      (!query || (o.title || "").includes(query) || String(o.price).includes(query)));
+    list.innerHTML = "";
+    empty.hidden = visible.length > 0;
+    if (!visible.length && offers.length) empty.textContent = "مفيش عروض مطابقة للبحث ده.";
+    const countEl = document.getElementById("offers-count");
+    if (countEl) countEl.textContent = "ظاهر " + visible.length + " من " + offers.length + " عرض";
+    visible.forEach((offer) => list.appendChild(row(offer)));
   }
+
+  document.getElementById("offers-search")?.addEventListener("input", render);
+  document.getElementById("offers-game-filter")?.addEventListener("change", render);
 
   function row(offer) {
     const el = document.createElement("div");
@@ -413,12 +432,29 @@
         <span>${offer.active ? "ظاهر في الموقع" : "مخفي من الموقع"} · الترتيب: ${offer.sort_order ?? 0}</span>
       </div>
       <div class="offer-actions">
+        <button class="btn btn-small" data-act="price" type="button">💰 تعديل السعر</button>
         <button class="btn btn-ghost btn-small" data-act="edit" type="button">تعديل</button>
+        <button class="btn btn-ghost btn-small" data-act="duplicate" type="button">نسخ</button>
         <button class="btn btn-ghost btn-small" data-act="toggle" type="button">${offer.active ? "إخفاء" : "إظهار"}</button>
         <button class="btn btn-red btn-small" data-act="delete" type="button">حذف</button>
       </div>`;
     el.querySelector(".offer-info b").textContent = offer.title || "عرض بدون اسم";
     el.querySelector('[data-act="edit"]').addEventListener("click", () => startEdit(offer));
+    el.querySelector('[data-act="price"]').addEventListener("click", async () => {
+      const value = prompt("السعر الجديد لعرض «" + offer.title + "» بالجنيه (0 يعني اسأل عن السعر):", offer.price);
+      if (value === null) return;
+      const price = Number(String(value).replace(/[^\d.]/g, ""));
+      if (Number.isNaN(price) || price < 0) { alert("اكتبي السعر أرقام بس."); return; }
+      await window.StoreData.upsertOffer({ ...offer, price });
+      render();
+    });
+    el.querySelector('[data-act="duplicate"]').addEventListener("click", async () => {
+      const copy = { ...offer, title: offer.title + " (نسخة)", active: false };
+      delete copy.id; delete copy.created_at;
+      await window.StoreData.upsertOffer(copy);
+      render();
+      alert("اتنسخ العرض وهو مخفي، عدّليه وبعدين اظهريه.");
+    });
     el.querySelector('[data-act="toggle"]').addEventListener("click", async () => {
       await window.StoreData.upsertOffer({ ...offer, active: !offer.active });
       render();

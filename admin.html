@@ -48,6 +48,14 @@
     </div>
 
 
+    <nav class="admin-nav" aria-label="أقسام لوحة التحكم">
+      <a href="#settings-form">⚙️ الإعدادات</a>
+      <a href="#promo-panel">🖼️ صور العروض</a>
+      <a href="#reviews-panel">⭐ التقييمات</a>
+      <a href="#game-form">🎮 الألعاب</a>
+      <a href="#offer-form">💰 العروض والأسعار</a>
+    </nav>
+
     <form class="panel" id="settings-form">
       <h2 class="section-title" style="font-size:20px">إعدادات الموقع</h2>
       <p class="section-sub">اسم المتجر ورقم الواتساب وطرق الدفع — أي تعديل هنا بيظهر للزوار على طول.</p>
@@ -266,6 +274,19 @@
       <p class="status" id="form-status"></p>
     </form>
 
+    <div class="panel" style="padding:14px 18px">
+      <div class="form-grid">
+        <div>
+          <label for="offers-search">دوّري على عرض</label>
+          <input id="offers-search" placeholder="اكتبي اسم العرض أو السعر...">
+        </div>
+        <div>
+          <label for="offers-game-filter">اللعبة</label>
+          <select id="offers-game-filter"><option value="">كل الألعاب</option></select>
+        </div>
+      </div>
+      <p class="hint" id="offers-count"></p>
+    </div>
     <div id="offers-list"></div>
     <div class="empty" id="admin-empty" hidden>لسه مفيش عروض. ضيف أول عرض من النموذج اللي فوق.</div>
   </div>
