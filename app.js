@@ -72,6 +72,8 @@
     }
     document.getElementById("whatsapp-float").href =
       waBase() + "?text=" + encodeURIComponent("أهلاً، عندي استفسار عن الشحن.");
+    const navWa = document.getElementById("nav-wa");
+    if (navWa) navWa.href = waBase() + "?text=" + encodeURIComponent("أهلاً، عندي استفسار عن الشحن.");
     paymentSelect.innerHTML = "";
     const customPayment = document.getElementById("custom-payment");
     if (customPayment) customPayment.innerHTML = "";

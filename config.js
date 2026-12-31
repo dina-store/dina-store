@@ -8,6 +8,8 @@ window.STORE_CONFIG = {
   storeTagline: "الشحن شغال جميع الألعاب أونلاين — ببجي وفري فاير وفيفا وروبلوكس وغيرهم كتير، وخدمات السوشيال ميديا كمان.",
   whatsappNumber: "201096824033",
   telegramUrl: "https://t.me/Dina_store8",
+  facebookUrl: "https://www.facebook.com/dina.m.hamed.359116",
+  tiktokUrl: "https://www.tiktok.com/@dinaahmedofficial",
 
   // المطور (بيظهر في آخر الموقع)
   developerName: "Eng. Mohamed Mustafa",

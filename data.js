@@ -18,8 +18,8 @@
     tagline: cfg.storeTagline,
     whatsappNumber: cfg.whatsappNumber,
     telegramUrl: cfg.telegramUrl,
-    facebookUrl: "",
-    tiktokUrl: "",
+    facebookUrl: cfg.facebookUrl || "",
+    tiktokUrl: cfg.tiktokUrl || "",
     paymentMethods: [...cfg.paymentMethods],
     announcement: { ...cfg.announcement },
     shippingOpen: true,
@@ -37,8 +37,8 @@
         tagline: data.tagline || cfg.storeTagline,
         whatsappNumber: data.whatsapp_number || cfg.whatsappNumber,
         telegramUrl: data.telegram_url || cfg.telegramUrl,
-        facebookUrl: data.facebook_url || "",
-        tiktokUrl: data.tiktok_url || "",
+        facebookUrl: data.facebook_url || cfg.facebookUrl || "",
+        tiktokUrl: data.tiktok_url || cfg.tiktokUrl || "",
         paymentMethods: Array.isArray(data.payment_methods) && data.payment_methods.length
           ? data.payment_methods : [...cfg.paymentMethods],
         announcement: {
