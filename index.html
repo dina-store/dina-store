@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دينا ستور — شحن شدات ببجي موبايل</title>
+<meta name="description" content="دينا ستور: شحن شدات ببجي موبايل UC بالـ ID أو بالأكونت QR، وعروض البرايم والازدهار.">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img class="logo-img" src="logo.jpg" alt="" onerror="this.remove()"><span class="logo-mark">⚡</span><span id="store-name">دينا ستور</span></a>
+    <nav class="nav-links">
+      <a href="#games">الألعاب</a>
+      <a href="#offers">العروض</a>
+      <a href="#how">طريقة الشحن</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="promo-banner" id="promo-banner" hidden>
+    <button class="promo-close" id="promo-close" type="button" aria-label="إغلاق الإعلان">×</button>
+    <div class="promo-text">
+      <b id="promo-title"></b>
+      <span id="promo-body"></span>
+      <span class="promo-countdown" id="promo-countdown" hidden></span>
+    </div>
+    <a class="promo-btn" id="promo-btn" href="#offers">شوف العروض</a>
+  </div>
+
+  <div class="hero">
+    <h1>اشحن <span class="grad">لعبتك</span> في دقايق</h1>
+    <p id="store-tagline">اختر العرض المناسب من شدات وبرايم وازدهار، واطلب على واتساب.</p>
+    <div class="hero-points">
+      <span>⚡ <b>تنفيذ سريع</b></span>
+      <span>🔒 <b>مش بنطلب باسورد أبدًا</b></span>
+      <span>💳 <b>فودافون كاش وإنستاباي</b></span>
+    </div>
+  </div>
+
+  <section id="games">
+    <h2 class="section-title"><span class="step-chip">1</span> اختر اللعبة</h2>
+    <p class="section-sub">حدّد اللعبة اللي عاوز تشحنها، وهنعرضلك عروضها وأسعارها.</p>
+    <input id="game-search" class="game-search" type="search" placeholder="🔎 دوّر على لعبتك...">
+    <div class="games-grid" id="games-grid"></div>
+    <div class="games-more"><button class="btn btn-ghost" id="games-toggle" type="button" hidden></button></div>
+  </section>
+
+  <section id="offers">
+    <h2 class="section-title"><span class="step-chip">2</span> اختر العرض واطلب</h2>
+    <p class="section-sub" id="offers-sub">اختر القسم، وبعدين دوس «اطلب الآن» على العرض المناسب.</p>
+    <div class="filters" id="offer-filters"></div>
+    <div class="grid" id="offers-grid"></div>
+    <div class="custom-bar">
+      <span>مش لاقي اللي عاوزه أو اللعبة ملهاش أسعار معروضة؟ حدّد طلبك بنفسك وهنرد عليك بالسعر على واتساب.</span>
+      <button class="btn btn-green btn-small" id="custom-open" type="button">طلب خاص</button>
+    </div>
+    <div class="empty" id="offers-empty" hidden>
+        <p id="offers-empty-text">الشحن متاح للعبة دي، اسألنا عن الأسعار والعروض على واتساب.</p>
+        <button class="btn btn-green" id="offers-empty-custom" type="button" style="margin-top:14px">حدّد اللي عاوزه واطلبه واتساب</button>
+      </div>
+  </section>
+
+  <section id="how">
+    <h2 class="section-title">طريقة الشحن</h2>
+    <p class="section-sub">ثلاث خطوات بس والشدات توصلك.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>اختر العرض وطريقة الشحن</h3>
+        <p>الشحن بالـ ID أو بالأكونت QR حسب العرض. لو بالـ ID اتأكد إنه صح قبل ما تبعت.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>حوّل وابعتلنا الإيصال</h3>
+        <p>هنبعتلك رقم التحويل على واتساب حسب طريقة الدفع اللي اخترتها، وانت ابعتلنا صورة الإيصال — ولو الشحن QR هنطلب منك الكود وقتها.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>الشدات توصلك</h3>
+        <p>بعد تأكيد الدفع بننفّذ طلبك بالترتيب حسب الطلبات اللي قبلك، وهنأكدلك على واتساب أول ما تتم. ممنوع الاستعجال 🙏</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="section-title">الأسئلة الشائعة</h2>
+    <p class="section-sub"></p>
+    <div class="steps">
+      <div class="step">
+        <h3>هل محتاجين الباسورد بتاعي؟</h3>
+        <p>لأ، أبدًا. الشحن بالـ ID أو بكود QR بس، ومتشاركش باسورد حسابك مع أي حد.</p>
+      </div>
+      <div class="step">
+        <h3>الشحن بياخد وقت قد إيه؟</h3>
+        <p>التنفيذ بالترتيب حسب الطلبات بعد تأكيد الدفع، وفي أوقات الضغط بياخد وقت أطول. ممنوع الاستعجال، وطلبك هيتنفّذ في دوره.</p>
+      </div>
+      <div class="step">
+        <h3>كتبت الـ ID غلط، أعمل إيه؟</h3>
+        <p>كلّمنا على واتساب فورًا قبل تنفيذ الشحن وهنصححه. بعد التنفيذ مش هنقدر نسترجع الشدات.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span id="footer-name">دينا ستور</span>
+    <a id="telegram-link" href="#" target="_blank" rel="noopener">تيليجرام</a>
+    <span>الموقع ده مش تابع لشركة Tencent أو PUBG Mobile.</span>
+    <span id="developer-credit"></span>
+    <a href="admin.html">دخول صاحبة الموقع</a>
+  </div>
+</footer>
+
+<a class="whatsapp-float" id="whatsapp-float" href="#" target="_blank" rel="noopener">💬 كلّمنا واتساب</a>
+
+<!-- مودال الطلب -->
+<div class="modal-backdrop" id="order-modal">
+  <div class="modal">
+    <h2>تأكيد الطلب</h2>
+    <p class="sub">راجع بياناتك، وبعدها هيفتح واتساب برسالة جاهزة تبعتهالنا.</p>
+    <div class="order-summary" id="order-summary"></div>
+
+    <label for="player-id" id="player-id-label">ID اللاعب في ببجي *</label>
+    <input id="player-id" inputmode="numeric" placeholder="مثال: 5123456789" autocomplete="off">
+    <p class="hint" id="player-id-hint">هتلاقيه تحت اسمك في البروفايل جوه اللعبة. راجعه كويس، الشحن بيروح للـ ID ده.</p>
+
+    <label for="player-name">اسمك في اللعبة (اختياري)</label>
+    <input id="player-name" placeholder="اسم الشخصية" autocomplete="off">
+
+    <label for="payment-method">طريقة الدفع</label>
+    <select id="payment-method"></select>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="order-cancel" type="button">إلغاء</button>
+      <button class="btn btn-green" id="order-send" type="button">إرسال على واتساب</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- مودال الطلب الخاص -->
+<div class="modal-backdrop" id="custom-modal">
+  <div class="modal">
+    <h2>طلب خاص</h2>
+    <p class="sub" id="custom-sub">حدّد اللي عاوز تشحنه بالظبط، وهيتحول طلبك لشات صاحبة الموقع على واتساب وهي ترد عليك بالسعر.</p>
+
+    <label for="custom-game">اللعبة</label>
+    <select id="custom-game"></select>
+
+    <label for="custom-request">عاوز تشحن إيه بالظبط؟ *</label>
+    <textarea id="custom-request" rows="3" placeholder="مثال: 1000 جوهرة، أو باقة معينة، أو عملات تيك توك بعدد كذا..."></textarea>
+
+    <label for="custom-method">طريقة الشحن المفضلة</label>
+    <select id="custom-method">
+      <option value="مش عارف، عاوز أعرف المتاح">مش عارف، عاوز أعرف المتاح</option>
+      <option value="بالـ ID">بالـ ID</option>
+      <option value="بالأكونت QR">بالأكونت QR</option>
+      <option value="إرسال للعميل">إرسال للعميل</option>
+    </select>
+
+    <label for="custom-player-id">ID اللاعب (لو الشحن بالـ ID)</label>
+    <input id="custom-player-id" placeholder="اكتب الـ ID بتاعك في اللعبة" autocomplete="off">
+
+    <label for="custom-player-name">اسمك في اللعبة (اختياري)</label>
+    <input id="custom-player-name" placeholder="اسم الشخصية" autocomplete="off">
+
+    <label for="custom-payment">طريقة الدفع</label>
+    <select id="custom-payment"></select>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="custom-cancel" type="button">إلغاء</button>
+      <button class="btn btn-green" id="custom-send" type="button">إرسال لصاحبة الموقع واتساب</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

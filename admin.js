@@ -1,0 +1,327 @@
+(function () {
+  const cfg = window.STORE_CONFIG;
+  const banner = document.getElementById("mode-banner");
+  const loginBox = document.getElementById("login-box");
+  const adminArea = document.getElementById("admin-area");
+  const logoutLink = document.getElementById("logout-link");
+  const list = document.getElementById("offers-list");
+  const empty = document.getElementById("admin-empty");
+  const form = document.getElementById("offer-form");
+  const formStatus = document.getElementById("form-status");
+  const fmt = (n) => Number(n || 0).toLocaleString("ar-EG");
+  const categoryLabel = (id) => (cfg.categories.find((c) => c.id === id) || {}).label || id || "";
+  const methodLabel = (id) => (cfg.methods.find((m) => m.id === id) || {}).label || id || "";
+  let editingId = null;
+  let editingGameId = null;
+  let offers = [];
+  let games = [];
+  const gameName = (id) => (games.find((g) => g.id === id) || {}).name || id || "";
+
+  if (window.StoreData.isReal) {
+    banner.className = "banner real";
+    banner.innerHTML = "✅ <b>الوضع الحقيقي شغال.</b> أي تعديل هنا هيظهر لكل زوار الموقع على طول.";
+  } else {
+    banner.innerHTML =
+      "🧪 <b>ده وضع تجريبي.</b> التعديلات بتتحفظ في متصفحك انت بس عشان تجرّب الشكل، " +
+      "ومش هتوصل للزوار. عشان لوحة التحكم تبقى حقيقية، اربط Supabase من ملف <b>config.js</b> " +
+      "باتباع خطوات ملف README.";
+    document.getElementById("reset-demo-btn").hidden = false;
+  }
+
+  function setStatus(el, msg, ok) {
+    el.textContent = msg;
+    el.className = "status " + (ok ? "ok" : "err");
+  }
+
+  async function showAdmin() {
+    loginBox.hidden = true;
+    adminArea.hidden = false;
+    logoutLink.hidden = !window.StoreData.isReal;
+    await loadSettings();
+    await loadGames();
+    await render();
+  }
+
+  async function init() {
+    if (!window.StoreData.isReal) { showAdmin(); return; }
+    const { data } = await window.StoreData.client.auth.getSession();
+    if (data.session) showAdmin();
+    else { loginBox.hidden = false; adminArea.hidden = true; }
+  }
+
+  document.getElementById("login-btn").addEventListener("click", async () => {
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    const status = document.getElementById("login-status");
+    const { error } = await window.StoreData.client.auth.signInWithPassword({ email, password });
+    if (error) setStatus(status, "الدخول فشل: اتأكدي من الإيميل وكلمة السر.", false);
+    else showAdmin();
+  });
+
+  logoutLink.addEventListener("click", async (e) => {
+    e.preventDefault();
+    await window.StoreData.client.auth.signOut();
+    location.reload();
+  });
+
+  document.getElementById("reset-demo-btn").addEventListener("click", () => {
+    if (confirm("استرجاع الأسعار والإعدادات الأصلية؟ تعديلاتك التجريبية هتتمسح.")) {
+      window.StoreData.resetDemo();
+      loadSettings();
+      render();
+    }
+  });
+
+  // ---------- إعدادات الموقع ----------
+  async function loadSettings() {
+    const s = await window.StoreData.getSettings();
+    document.getElementById("s-name").value = s.storeName;
+    document.getElementById("s-tagline").value = s.tagline;
+    document.getElementById("s-whatsapp").value = s.whatsappNumber;
+    document.getElementById("s-telegram").value = s.telegramUrl || "";
+    document.getElementById("s-payments").value = s.paymentMethods.join("\n");
+    const a = s.announcement || {};
+    document.getElementById("s-ann-enabled").checked = Boolean(a.enabled);
+    document.getElementById("s-ann-title").value = a.title || "";
+    document.getElementById("s-ann-text").value = a.text || "";
+    document.getElementById("s-ann-button").value = a.buttonText || "";
+    document.getElementById("s-ann-ends").value = a.endsAt ? String(a.endsAt).slice(0, 16) : "";
+  }
+
+  document.getElementById("settings-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = document.getElementById("settings-status");
+    const whatsapp = document.getElementById("s-whatsapp").value.replace(/[^\d]/g, "");
+    if (!/^\d{10,15}$/.test(whatsapp)) {
+      setStatus(status, "رقم الواتساب لازم يكون أرقام بصيغة دولية، مثال: 2010xxxxxxxx", false);
+      return;
+    }
+    const payments = document.getElementById("s-payments").value
+      .split("\n").map((x) => x.trim()).filter(Boolean);
+    try {
+      await window.StoreData.saveSettings({
+        storeName: document.getElementById("s-name").value.trim() || cfg.storeName,
+        tagline: document.getElementById("s-tagline").value.trim(),
+        whatsappNumber: whatsapp,
+        telegramUrl: document.getElementById("s-telegram").value.trim(),
+        paymentMethods: payments.length ? payments : [...cfg.paymentMethods],
+        announcement: {
+          enabled: document.getElementById("s-ann-enabled").checked,
+          title: document.getElementById("s-ann-title").value.trim(),
+          text: document.getElementById("s-ann-text").value.trim(),
+          buttonText: document.getElementById("s-ann-button").value.trim() || "شوف العروض",
+          endsAt: document.getElementById("s-ann-ends").value || ""
+        }
+      });
+      setStatus(status, "اتحفظت الإعدادات ✅", true);
+    } catch (err) {
+      console.error(err);
+      setStatus(status, "الحفظ فشل. اتأكدي إنك مسجلة دخول وصلاحيات الجدول مضبوطة.", false);
+    }
+  });
+
+  // ---------- الألعاب ----------
+  async function loadGames() {
+    try {
+      games = await window.StoreData.listGames();
+    } catch (err) {
+      console.error(err);
+      games = cfg.defaultGames;
+    }
+    const select = document.getElementById("f-game");
+    const current = select.value;
+    select.innerHTML = "";
+    games.forEach((g) => {
+      const opt = document.createElement("option");
+      opt.value = g.id;
+      opt.textContent = (g.icon ? g.icon + " " : "") + g.name;
+      select.appendChild(opt);
+    });
+    if (current) select.value = current;
+    renderGamesList();
+  }
+
+  function renderGamesList() {
+    const box = document.getElementById("games-list");
+    box.innerHTML = "";
+    games.forEach((game) => {
+      const count = offers.filter((o) => (o.game || "pubg-global") === game.id).length;
+      const el = document.createElement("div");
+      el.className = "offer-row" + (game.active ? "" : " hidden-offer");
+      el.innerHTML = `
+        <div class="offer-info">
+          <b></b>
+          <span>${count} عرض · ${game.active ? "ظاهرة في الموقع" : "مخفية من الموقع"} · الترتيب: ${game.sort_order ?? 0}</span>
+        </div>
+        <div class="offer-actions">
+          <button class="btn btn-ghost btn-small" data-act="edit" type="button">تعديل</button>
+          <button class="btn btn-ghost btn-small" data-act="toggle" type="button">${game.active ? "إخفاء" : "إظهار"}</button>
+          <button class="btn btn-red btn-small" data-act="delete" type="button">حذف</button>
+        </div>`;
+      el.querySelector(".offer-info b").textContent = (game.icon ? game.icon + " " : "") + game.name;
+      el.querySelector('[data-act="edit"]').addEventListener("click", () => {
+        editingGameId = game.id;
+        document.getElementById("game-form-title").textContent = "تعديل لعبة: " + game.name;
+        document.getElementById("g-name").value = game.name;
+        document.getElementById("g-icon").value = game.icon || "";
+        document.getElementById("g-sort").value = game.sort_order ?? 1;
+        document.getElementById("g-active").checked = Boolean(game.active);
+        document.getElementById("cancel-game-edit-btn").hidden = false;
+        document.getElementById("game-form").scrollIntoView({ behavior: "smooth" });
+      });
+      el.querySelector('[data-act="toggle"]').addEventListener("click", async () => {
+        await window.StoreData.upsertGame({ ...game, active: !game.active });
+        await loadGames();
+      });
+      el.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+        if (count > 0) { alert("اللعبة دي عليها عروض، اخفيها بدل ما تحذفيها أو انقلي عروضها الأول."); return; }
+        if (!confirm(`حذف لعبة «${game.name}» نهائيًا؟`)) return;
+        await window.StoreData.deleteGame(game.id);
+        await loadGames();
+      });
+      box.appendChild(el);
+    });
+  }
+
+  function cancelGameEdit() {
+    editingGameId = null;
+    document.getElementById("game-form").reset();
+    document.getElementById("g-sort").value = games.length + 1;
+    document.getElementById("g-active").checked = true;
+    document.getElementById("game-form-title").textContent = "الألعاب";
+    document.getElementById("cancel-game-edit-btn").hidden = true;
+  }
+
+  document.getElementById("cancel-game-edit-btn").addEventListener("click", cancelGameEdit);
+
+  document.getElementById("game-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = document.getElementById("game-status");
+    const game = {
+      id: editingGameId || ("game-" + Date.now()),
+      name: document.getElementById("g-name").value.trim(),
+      icon: document.getElementById("g-icon").value.trim() || "🎮",
+      sort_order: Number(document.getElementById("g-sort").value || 1),
+      active: document.getElementById("g-active").checked
+    };
+    try {
+      await window.StoreData.upsertGame(game);
+      setStatus(status, editingGameId ? "اتحفظ تعديل اللعبة ✅" : "اتضافت اللعبة ✅ دلوقتي ضيفي عروضها من تحت.", true);
+      cancelGameEdit();
+      await loadGames();
+    } catch (err) {
+      console.error(err);
+      setStatus(status, "الحفظ فشل. اتأكدي إنك مسجلة دخول وصلاحيات الجدول مضبوطة.", false);
+    }
+  });
+
+  // ---------- العروض ----------
+  async function render() {
+    try {
+      offers = await window.StoreData.listOffers();
+    } catch (err) {
+      console.error(err);
+      list.innerHTML = "";
+      empty.hidden = false;
+      empty.textContent = "حصلت مشكلة في جلب العروض. اتأكدي من ربط Supabase وإعدادات الجدول.";
+      return;
+    }
+    list.innerHTML = "";
+    empty.hidden = offers.length > 0;
+    renderGamesList();
+    offers.forEach((offer) => list.appendChild(row(offer)));
+  }
+
+  function row(offer) {
+    const el = document.createElement("div");
+    el.className = "offer-row" + (offer.active ? "" : " hidden-offer");
+    const total = Number(offer.uc || 0) + Number(offer.bonus || 0);
+    el.innerHTML = `
+      <div class="offer-info">
+        <b></b>
+        <span>${gameName(offer.game || "pubg-global")} · ${categoryLabel(offer.category)} ${methodLabel(offer.method)}${total ? " · " + fmt(total) + " UC" : ""} — ${fmt(offer.price)} جنيه${offer.old_price ? " (قبل الخصم " + fmt(offer.old_price) + ")" : ""}${offer.badge ? " · " + offer.badge : ""}</span>
+        <span>${offer.active ? "ظاهر في الموقع" : "مخفي من الموقع"} · الترتيب: ${offer.sort_order ?? 0}</span>
+      </div>
+      <div class="offer-actions">
+        <button class="btn btn-ghost btn-small" data-act="edit" type="button">تعديل</button>
+        <button class="btn btn-ghost btn-small" data-act="toggle" type="button">${offer.active ? "إخفاء" : "إظهار"}</button>
+        <button class="btn btn-red btn-small" data-act="delete" type="button">حذف</button>
+      </div>`;
+    el.querySelector(".offer-info b").textContent = offer.title || "عرض بدون اسم";
+    el.querySelector('[data-act="edit"]').addEventListener("click", () => startEdit(offer));
+    el.querySelector('[data-act="toggle"]').addEventListener("click", async () => {
+      await window.StoreData.upsertOffer({ ...offer, active: !offer.active });
+      render();
+    });
+    el.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+      if (!confirm(`حذف عرض «${offer.title}» نهائيًا؟`)) return;
+      await window.StoreData.deleteOffer(offer.id);
+      if (editingId === offer.id) cancelEdit();
+      render();
+    });
+    return el;
+  }
+
+  function startEdit(offer) {
+    editingId = offer.id;
+    document.getElementById("form-title").textContent = "تعديل عرض: " + (offer.title || "");
+    document.getElementById("f-game").value = offer.game || "pubg-global";
+    document.getElementById("f-title").value = offer.title || "";
+    document.getElementById("f-category").value = offer.category || "uc";
+    document.getElementById("f-method").value = offer.method || "id";
+    document.getElementById("f-details").value = offer.details || "";
+    document.getElementById("f-uc").value = offer.uc ?? "";
+    document.getElementById("f-bonus").value = offer.bonus ?? 0;
+    document.getElementById("f-price").value = offer.price ?? "";
+    document.getElementById("f-old-price").value = offer.old_price ?? "";
+    document.getElementById("f-badge").value = offer.badge || "";
+    document.getElementById("f-sort").value = offer.sort_order ?? 1;
+    document.getElementById("f-active").checked = Boolean(offer.active);
+    document.getElementById("cancel-edit-btn").hidden = false;
+    form.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    form.reset();
+    document.getElementById("f-bonus").value = 0;
+    document.getElementById("f-sort").value = offers.length + 1;
+    document.getElementById("f-active").checked = true;
+    document.getElementById("form-title").textContent = "إضافة عرض جديد";
+    document.getElementById("cancel-edit-btn").hidden = true;
+  }
+
+  document.getElementById("cancel-edit-btn").addEventListener("click", cancelEdit);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const oldPrice = document.getElementById("f-old-price").value;
+    const offer = {
+      id: editingId || ("demo-" + Date.now()),
+      game: document.getElementById("f-game").value,
+      title: document.getElementById("f-title").value.trim(),
+      category: document.getElementById("f-category").value,
+      method: document.getElementById("f-method").value,
+      details: document.getElementById("f-details").value.trim(),
+      uc: Number(document.getElementById("f-uc").value || 0),
+      bonus: Number(document.getElementById("f-bonus").value || 0),
+      price: Number(document.getElementById("f-price").value),
+      old_price: oldPrice === "" ? null : Number(oldPrice),
+      badge: document.getElementById("f-badge").value.trim(),
+      sort_order: Number(document.getElementById("f-sort").value || 1),
+      active: document.getElementById("f-active").checked
+    };
+    try {
+      await window.StoreData.upsertOffer(offer);
+      setStatus(formStatus, editingId ? "اتحفظ التعديل ✅" : "اتضاف العرض ✅", true);
+      cancelEdit();
+      render();
+    } catch (err) {
+      console.error(err);
+      setStatus(formStatus, "الحفظ فشل. لو الوضع الحقيقي شغال، اتأكدي إنك مسجلة دخول وصلاحيات الجدول مضبوطة.", false);
+    }
+  });
+
+  cancelEdit();
+  init();
+})();

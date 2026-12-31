@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — الأسعار والعروض</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img class="logo-img" src="logo.jpg" alt="" onerror="this.remove()"><span class="logo-mark">⚡</span><span>لوحة التحكم</span></a>
+    <nav class="nav-links">
+      <a href="index.html">عرض الموقع</a>
+      <a href="#" id="logout-link" hidden>تسجيل الخروج</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="mode-banner"></div>
+
+  <!-- تسجيل الدخول (بيظهر بس في الوضع الحقيقي) -->
+  <div class="panel login-box" id="login-box" hidden>
+    <h2 class="section-title">دخول صاحبة الموقع</h2>
+    <p class="section-sub">سجّل دخولك عشان تعدّل الأسعار والعروض.</p>
+    <label for="login-email">الإيميل</label>
+    <input id="login-email" type="email" autocomplete="username" placeholder="you@example.com">
+    <label for="login-password">كلمة السر</label>
+    <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="modal-actions">
+      <button class="btn" id="login-btn" type="button">دخول</button>
+    </div>
+    <p class="status" id="login-status"></p>
+  </div>
+
+  <!-- إدارة العروض -->
+  <div id="admin-area" hidden>
+    <div class="admin-head">
+      <div>
+        <h1 class="section-title">الأسعار والعروض</h1>
+        <p class="section-sub" style="margin-bottom:0">عدّل أي سعر، ضيف عرض جديد، أو اخفي عرض من الموقع.</p>
+      </div>
+      <button class="btn btn-ghost btn-small" id="reset-demo-btn" type="button" hidden>استرجاع الأسعار الأصلية</button>
+    </div>
+
+
+    <form class="panel" id="settings-form">
+      <h2 class="section-title" style="font-size:20px">إعدادات الموقع</h2>
+      <p class="section-sub">اسم المتجر ورقم الواتساب وطرق الدفع — أي تعديل هنا بيظهر للزوار على طول.</p>
+      <div class="form-grid">
+        <div>
+          <label for="s-name">اسم المتجر</label>
+          <input id="s-name" placeholder="دينا ستور">
+        </div>
+        <div>
+          <label for="s-whatsapp">رقم الواتساب (بصيغة دولية من غير +)</label>
+          <input id="s-whatsapp" inputmode="numeric" placeholder="2010xxxxxxxx">
+        </div>
+        <div>
+          <label for="s-telegram">لينك التيليجرام (اختياري)</label>
+          <input id="s-telegram" placeholder="https://t.me/username">
+        </div>
+      </div>
+      <label for="s-tagline">وصف قصير تحت اسم المتجر</label>
+      <input id="s-tagline" placeholder="شحن شدات ببجي موبايل بالـ ID أو بالاكونت QR">
+      <label for="s-payments">طرق الدفع (كل طريقة في سطر)</label>
+      <textarea id="s-payments" rows="4" placeholder="فودافون كاش&#10;إنستاباي"></textarea>
+      <label class="check-row">
+        <input id="s-ann-enabled" type="checkbox">
+        إظهار شريط إعلان العروض في الموقع
+      </label>
+      <div class="form-grid">
+        <div>
+          <label for="s-ann-title">عنوان الإعلان</label>
+          <input id="s-ann-title" placeholder="🔥 عروض الشحن شغالة دلوقتي">
+        </div>
+        <div>
+          <label for="s-ann-button">نص الزرار</label>
+          <input id="s-ann-button" placeholder="شوف العروض">
+        </div>
+        <div>
+          <label for="s-ann-ends">العرض بيخلص امتى (اختياري)</label>
+          <input id="s-ann-ends" type="datetime-local">
+        </div>
+      </div>
+      <label for="s-ann-text">نص الإعلان</label>
+      <textarea id="s-ann-text" rows="2" placeholder="خصومات على شحن الأكونت QR لفترة محدودة"></textarea>
+      <p class="hint">لو حطيتي تاريخ انتهاء، هيظهر عد تنازلي في الإعلان، والإعلان هيختفي لوحده لما العرض يخلص.</p>
+      <div class="modal-actions">
+        <button class="btn" type="submit">حفظ الإعدادات</button>
+      </div>
+      <p class="status" id="settings-status"></p>
+    </form>
+
+
+    <form class="panel" id="game-form">
+      <h2 class="section-title" id="game-form-title" style="font-size:20px">الألعاب</h2>
+      <p class="section-sub">ضيفي أي لعبة جديدة هنا، وبعدين ضيفي عروضها من نموذج العروض اللي تحت واختاري اللعبة.</p>
+      <div class="form-grid">
+        <div>
+          <label for="g-name">اسم اللعبة *</label>
+          <input id="g-name" placeholder="مثال: ببجي الكورية" required>
+        </div>
+        <div>
+          <label for="g-icon">أيقونة (إيموجي)</label>
+          <input id="g-icon" placeholder="🎮">
+        </div>
+        <div>
+          <label for="g-sort">ترتيب الظهور</label>
+          <input id="g-sort" type="number" value="1">
+        </div>
+      </div>
+      <label class="check-row">
+        <input id="g-active" type="checkbox" checked>
+        اللعبة ظاهرة في الموقع
+      </label>
+      <div class="modal-actions">
+        <button class="btn" type="submit">حفظ اللعبة</button>
+        <button class="btn btn-ghost" type="button" id="cancel-game-edit-btn" hidden>إلغاء التعديل</button>
+      </div>
+      <p class="status" id="game-status"></p>
+      <div id="games-list" style="margin-top:14px"></div>
+    </form>
+
+    <form class="panel" id="offer-form">
+      <h2 class="section-title" id="form-title" style="font-size:20px">إضافة عرض جديد</h2>
+      <div class="form-grid">
+        <div>
+          <label for="f-game">اللعبة *</label>
+          <select id="f-game"></select>
+        </div>
+        <div>
+          <label for="f-title">اسم العرض *</label>
+          <input id="f-title" placeholder="مثال: 325 شدة" required>
+        </div>
+        <div>
+          <label for="f-category">القسم</label>
+          <select id="f-category">
+            <option value="uc">شدات UC</option>
+            <option value="prime">عروض البرايم</option>
+            <option value="prosperity">عروض الازدهار</option>
+            <option value="prize-path">طريق الجائزة</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-method">طريقة الشحن</label>
+          <select id="f-method">
+            <option value="qr">بالأكونت QR</option>
+            <option value="id">بالـ ID</option>
+            <option value="account">بالأكونت</option>
+            <option value="gift">إرسال للعميل</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-details">تفاصيل إضافية (اختياري)</label>
+          <input id="f-details" placeholder="أي ملحوظة تظهر تحت العرض">
+        </div>
+        <div>
+          <label for="f-uc">عدد الشدات (0 لو العرض مش شدات)</label>
+          <input id="f-uc" type="number" min="0" placeholder="300">
+        </div>
+        <div>
+          <label for="f-bonus">شدات هدية</label>
+          <input id="f-bonus" type="number" min="0" value="0">
+        </div>
+        <div>
+          <label for="f-price">السعر بالجنيه (0 = اسأل عن السعر)</label>
+          <input id="f-price" type="number" min="0" step="any" placeholder="270" required>
+        </div>
+        <div>
+          <label for="f-old-price">السعر قبل الخصم (اختياري)</label>
+          <input id="f-old-price" type="number" min="0" step="any" placeholder="300">
+        </div>
+        <div>
+          <label for="f-badge">شارة مميزة (اختياري)</label>
+          <input id="f-badge" placeholder="الأكثر مبيعًا">
+        </div>
+        <div>
+          <label for="f-sort">ترتيب الظهور</label>
+          <input id="f-sort" type="number" value="1">
+        </div>
+      </div>
+      <label class="check-row">
+        <input id="f-active" type="checkbox" checked>
+        العرض ظاهر في الموقع
+      </label>
+      <div class="modal-actions">
+        <button class="btn" type="submit" id="save-btn">حفظ العرض</button>
+        <button class="btn btn-ghost" type="button" id="cancel-edit-btn" hidden>إلغاء التعديل</button>
+      </div>
+      <p class="status" id="form-status"></p>
+    </form>
+
+    <div id="offers-list"></div>
+    <div class="empty" id="admin-empty" hidden>لسه مفيش عروض. ضيف أول عرض من النموذج اللي فوق.</div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
