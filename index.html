@@ -6,6 +6,14 @@
 <title>دينا ستور — شحن شدات ببجي موبايل</title>
 <meta name="description" content="دينا ستور: شحن شدات ببجي موبايل UC بالـ ID أو بالأكونت QR، وعروض البرايم والازدهار.">
 <link rel="icon" href="logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0c14">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="دينا ستور — شحن ألعاب">
+<meta property="og:description" content="شحن ببجي وفري فاير وألعاب تانية بالـ ID أو بالأكونت، واطلب على واتساب.">
+<meta property="og:image" content="https://creativ-1020.github.io/dina-store/logo.jpg">
+<meta property="og:url" content="https://creativ-1020.github.io/dina-store/">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,6 +40,13 @@
     <a class="promo-btn" id="promo-btn" href="#offers">شوف العروض</a>
   </div>
 
+  <div class="shipping-bar" id="shipping-bar" hidden>
+    <span class="shipping-dot" id="shipping-dot"></span>
+    <b id="shipping-status-text"></b>
+    <span id="shipping-note"></span>
+    <button class="btn btn-ghost btn-small" id="install-btn" type="button" hidden>📲 ثبّت الموقع كتطبيق</button>
+  </div>
+
   <div class="hero">
     <h1>اشحن <span class="grad">لعبتك</span> في دقايق</h1>
     <p id="store-tagline">اختر العرض المناسب من شدات وبرايم وازدهار، واطلب على واتساب.</p>
@@ -41,6 +56,12 @@
       <span>💳 <b>فودافون كاش وإنستاباي</b></span>
     </div>
   </div>
+
+  <section id="promos" hidden>
+    <h2 class="section-title">🔥 عروض مصورة</h2>
+    <p class="section-sub">أحدث عروضنا بالصور — قلّب يمين وشمال، ودوس على الصورة عشان تكبر وتطلب.</p>
+    <div class="promo-track" id="promo-track"></div>
+  </section>
 
   <section id="games">
     <h2 class="section-title"><span class="step-chip">1</span> اختر اللعبة</h2>
@@ -63,6 +84,12 @@
         <p id="offers-empty-text">الشحن متاح للعبة دي، اسألنا عن الأسعار والعروض على واتساب.</p>
         <button class="btn btn-green" id="offers-empty-custom" type="button" style="margin-top:14px">حدّد اللي عاوزه واطلبه واتساب</button>
       </div>
+  </section>
+
+  <section id="reviews" hidden>
+    <h2 class="section-title">⭐ آراء عملائنا</h2>
+    <p class="section-sub">سكرينات تنفيذ وتقييمات حقيقية من عملاء شحنوا معانا.</p>
+    <div class="promo-track" id="reviews-track"></div>
   </section>
 
   <section id="how">
@@ -108,16 +135,53 @@
 </main>
 
 <footer>
-  <div class="wrap footer-row">
-    <span id="footer-name">دينا ستور</span>
-    <a id="telegram-link" href="#" target="_blank" rel="noopener">تيليجرام</a>
-    <span>الموقع ده مش تابع لشركة Tencent أو PUBG Mobile.</span>
-    <span id="developer-credit"></span>
-    <a href="admin.html">دخول صاحبة الموقع</a>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="logo.jpg" alt="لوجو دينا ستور" onerror="this.remove()">
+          <b id="footer-name">دينا ستور</b>
+        </div>
+        <p id="footer-tagline">شحن ألعاب بالـ ID أو بالأكونت، تنفيذ سريع وطلبك على واتساب على طول.</p>
+        <div class="footer-trust">
+          <span>⚡ تنفيذ سريع</span>
+          <span>🔒 دفع آمن</span>
+          <span>💬 دعم على واتساب</span>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="روابط سريعة">
+        <h3>روابط سريعة</h3>
+        <a href="#games">اختر اللعبة</a>
+        <a href="#offers">العروض والأسعار</a>
+        <a href="#promos">عروض مصورة</a>
+        <a href="#reviews">آراء عملائنا</a>
+        <a href="#how">طريقة الشحن</a>
+      </nav>
+      <div class="footer-col">
+        <h3>تابعنا وتواصل معانا</h3>
+        <a id="facebook-link" href="#" target="_blank" rel="noopener" hidden>📘 فيسبوك</a>
+        <a id="tiktok-link" href="#" target="_blank" rel="noopener" hidden>🎵 تيك توك</a>
+        <a id="telegram-link" href="#" target="_blank" rel="noopener">✈️ تيليجرام</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footer-year"></span> <span id="footer-name-2">دينا ستور</span> — كل الحقوق محفوظة</span>
+      <span>الموقع ده مش تابع لشركة Tencent أو PUBG Mobile.</span>
+      <span id="developer-credit"></span>
+    </div>
   </div>
 </footer>
 
 <a class="whatsapp-float" id="whatsapp-float" href="#" target="_blank" rel="noopener">💬 كلّمنا واتساب</a>
+
+<!-- تكبير صورة عرض -->
+<div class="modal-backdrop" id="promo-modal">
+  <div class="promo-lightbox">
+    <button class="promo-close-big" id="promo-modal-close" type="button" aria-label="إغلاق">×</button>
+    <img id="promo-modal-img" alt="صورة العرض">
+    <a class="btn btn-green" id="promo-modal-order" href="#" target="_blank" rel="noopener">اطلب العرض ده واتساب</a>
+  </div>
+</div>
 
 <!-- مودال الطلب -->
 <div class="modal-backdrop" id="order-modal">

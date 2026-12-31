@@ -19,6 +19,7 @@
 
   const TABS = [
     { id: "all", label: "كل العروض", match: () => true },
+    { id: "special", label: "🔥 عروض خاصة", match: (o) => o.category === "special" },
     { id: "uc-id", label: "شدات بالـ ID", match: (o) => o.category === "uc" && o.method === "id" },
     { id: "uc-qr", label: "شدات بالأكونت QR", match: (o) => o.category === "uc" && o.method === "qr" },
     { id: "prime", label: "عروض البرايم", match: (o) => o.category === "prime" },
@@ -36,6 +37,12 @@
     document.getElementById("footer-name").textContent = settings.storeName;
     document.getElementById("store-tagline").textContent = settings.tagline;
     document.title = settings.storeName + " — شحن ألعاب";
+    const fn2 = document.getElementById("footer-name-2");
+    if (fn2) fn2.textContent = settings.storeName;
+    const ft = document.getElementById("footer-tagline");
+    if (ft && settings.tagline) ft.textContent = settings.tagline;
+    const fy = document.getElementById("footer-year");
+    if (fy) fy.textContent = new Date().getFullYear();
     const dev = document.getElementById("developer-credit");
     if (cfg.developerName && cfg.developerWhatsapp) {
       dev.innerHTML = "تطوير: <b></b> · ";
@@ -50,6 +57,19 @@
     const telegram = document.getElementById("telegram-link");
     if (settings.telegramUrl) { telegram.href = settings.telegramUrl; telegram.hidden = false; }
     else telegram.hidden = true;
+    [["facebook-link", settings.facebookUrl], ["tiktok-link", settings.tiktokUrl]].forEach(([id, url]) => {
+      const a = document.getElementById(id);
+      if (!a) return;
+      if (url) { a.href = url; a.hidden = false; } else a.hidden = true;
+    });
+    const bar = document.getElementById("shipping-bar");
+    if (bar) {
+      bar.hidden = false;
+      bar.classList.toggle("closed", settings.shippingOpen === false);
+      document.getElementById("shipping-status-text").textContent =
+        settings.shippingOpen === false ? "الشحن متوقف مؤقتًا" : "الشحن شغال دلوقتي";
+      document.getElementById("shipping-note").textContent = settings.shippingNote || "";
+    }
     document.getElementById("whatsapp-float").href =
       waBase() + "?text=" + encodeURIComponent("أهلاً، عندي استفسار عن الشحن.");
     paymentSelect.innerHTML = "";
@@ -173,13 +193,24 @@
         <span class="price">${Number(offer.price) > 0 ? fmt(offer.price) + " جنيه" : "اسأل عن السعر"}</span>
         ${offer.old_price ? `<span class="old-price">${fmt(offer.old_price)} جنيه</span>` : ""}
       </div>
-      <button class="btn" type="button">اطلب الآن</button>`;
+      <div class="card-actions">
+        <button class="btn" type="button">اطلب الآن</button>
+        <button class="btn btn-ghost share-btn" type="button" aria-label="مشاركة العرض">↗ مشاركة</button>
+      </div>`;
     if (offer.badge) el.querySelector(".badge").textContent = offer.badge;
     if (total === 0) el.querySelector(".uc-amount").textContent = offer.title;
     const sub = [total > 0 ? offer.title : "", methodLabel(offer.method), offer.details || ""]
       .filter(Boolean).join(" · ");
     el.querySelector(".card-title").textContent = sub || categoryLabel(offer.category);
-    el.querySelector("button").addEventListener("click", () => openOrder(offer));
+    el.querySelector(".card-actions .btn").addEventListener("click", () => openOrder(offer));
+    el.querySelector(".share-btn").addEventListener("click", async () => {
+      const url = location.origin + location.pathname +
+        "?game=" + encodeURIComponent(offer.game || "pubg-global") + "&offer=" + encodeURIComponent(offer.id || "");
+      const text = "عرض من " + settings.storeName + ": " + offer.title +
+        (Number(offer.price) > 0 ? " بـ" + fmt(offer.price) + " جنيه" : "") + "\n" + url;
+      if (navigator.share) { try { await navigator.share({ title: settings.storeName, text, url }); } catch (e) {} }
+      else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    });
     return el;
   }
 
@@ -202,6 +233,10 @@
       (Number(offer.price) > 0 ? `الإجمالي: <b>${fmt(offer.price)} جنيه</b>` : `السعر: <b>حسب الفترة الحالية</b>`);
     document.querySelector('label[for="player-id"]').textContent =
       (offer.method === "qr" || offer.method === "account") ? "ID اللاعب (اختياري لشحن الأكونت)" : "ID اللاعب *";
+    try {
+      document.getElementById("player-id").value = localStorage.getItem("dina-player-id") || "";
+      document.getElementById("player-name").value = localStorage.getItem("dina-player-name") || "";
+    } catch (e) {}
     modal.classList.add("open");
     document.getElementById("player-id").focus();
   }
@@ -236,6 +271,10 @@
       playerName ? `الاسم في اللعبة: ${playerName}` : null,
       `طريقة الدفع: ${paymentSelect.value}`
     ].filter(Boolean);
+    try {
+      if (playerId) localStorage.setItem("dina-player-id", playerId);
+      if (playerName) localStorage.setItem("dina-player-name", playerName);
+    } catch (e) {}
     window.open(waBase() + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
     closeOrder();
   });
@@ -275,6 +314,103 @@
     closeCustom();
   });
 
+
+  async function renderPromos() {
+    let promos = [];
+    try { promos = (await window.StoreData.listPromoImages()).filter((x) => x.active && (!x.ends_at || new Date(x.ends_at).getTime() > Date.now())); } catch (e) { promos = []; }
+    const section = document.getElementById("promos");
+    const track = document.getElementById("promo-track");
+    if (!section || !track || !promos.length) return;
+    section.hidden = false;
+    track.innerHTML = "";
+    promos.forEach((promo) => {
+      const card = document.createElement("figure");
+      card.className = "promo-card";
+      const img = document.createElement("img");
+      img.src = promo.image_url;
+      img.alt = promo.title || "عرض من دينا ستور";
+      img.loading = "lazy";
+      card.appendChild(img);
+      if (promo.title) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = promo.title;
+        card.appendChild(cap);
+      }
+      const btn = document.createElement("a");
+      btn.className = "btn btn-green promo-order";
+      btn.textContent = "اطلب العرض واتساب";
+      btn.target = "_blank"; btn.rel = "noopener";
+      btn.href = waBase() + "?text=" + encodeURIComponent(
+        "أهلاً " + settings.storeName + "، عاوز أطلب العرض اللي في الصورة" + (promo.title ? ": " + promo.title : "") + "، ممكن التفاصيل؟");
+      card.appendChild(btn);
+      img.addEventListener("click", () => {
+        document.getElementById("promo-modal-img").src = promo.image_url;
+        document.getElementById("promo-modal-order").href = btn.href;
+        document.getElementById("promo-modal").classList.add("open");
+      });
+      track.appendChild(card);
+    });
+  }
+
+  document.getElementById("promo-modal-close")?.addEventListener("click", () =>
+    document.getElementById("promo-modal").classList.remove("open"));
+  document.getElementById("promo-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "promo-modal") e.target.classList.remove("open");
+  });
+
+
+  async function renderReviews() {
+    if (settings.reviewsEnabled === false) return;
+    let reviews = [];
+    try { reviews = (await window.StoreData.listReviews()).filter((x) => x.active); } catch (e) { reviews = []; }
+    const section = document.getElementById("reviews");
+    const track = document.getElementById("reviews-track");
+    if (!section || !track || !reviews.length) return;
+    section.hidden = false;
+    track.innerHTML = "";
+    reviews.forEach((review) => {
+      const card = document.createElement("figure");
+      card.className = "promo-card review-card";
+      const img = document.createElement("img");
+      img.src = review.image_url;
+      img.alt = "سكرين تنفيذ لعميل";
+      img.loading = "lazy";
+      card.appendChild(img);
+      const capText = [review.text, review.customer_name].filter(Boolean).join(" — ");
+      if (capText) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = capText;
+        card.appendChild(cap);
+      }
+      img.addEventListener("click", () => {
+        document.getElementById("promo-modal-img").src = review.image_url;
+        document.getElementById("promo-modal-order").href =
+          waBase() + "?text=" + encodeURIComponent("أهلاً " + settings.storeName + "، عاوز أشحن زي العميل اللي في السكرين.");
+        document.getElementById("promo-modal").classList.add("open");
+      });
+      track.appendChild(card);
+    });
+  }
+
+  // تثبيت الموقع كتطبيق
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    const btn = document.getElementById("install-btn");
+    if (btn) btn.hidden = false;
+  });
+  document.getElementById("install-btn")?.addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    document.getElementById("install-btn").hidden = true;
+  });
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
   (async function init() {
     settings = await window.StoreData.getSettings();
     applySettings();
@@ -294,9 +430,13 @@
     document.getElementById("game-search")?.addEventListener("input", renderGames);
     document.getElementById("games-toggle")?.addEventListener("click", () => { showAllGames = !showAllGames; renderGames(); });
     const firstActive = games.find((g) => g.active);
-    selectedGame = firstActive ? firstActive.id : null;
+    const wantedGame = new URLSearchParams(location.search).get("game");
+    selectedGame = (wantedGame && games.some((g) => g.id === wantedGame && g.active))
+      ? wantedGame : (firstActive ? firstActive.id : null);
     renderGames();
     renderTabs();
     renderGrid();
+    renderPromos();
+    renderReviews();
   })();
 })();

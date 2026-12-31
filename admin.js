@@ -38,6 +38,8 @@
     adminArea.hidden = false;
     logoutLink.hidden = !window.StoreData.isReal;
     await loadSettings();
+    await loadPromos();
+    await loadReviews();
     await loadGames();
     await render();
   }
@@ -79,6 +81,11 @@
     document.getElementById("s-tagline").value = s.tagline;
     document.getElementById("s-whatsapp").value = s.whatsappNumber;
     document.getElementById("s-telegram").value = s.telegramUrl || "";
+    document.getElementById("s-facebook").value = s.facebookUrl || "";
+    document.getElementById("s-tiktok").value = s.tiktokUrl || "";
+    document.getElementById("s-shipping-open").checked = s.shippingOpen !== false;
+    document.getElementById("s-shipping-note").value = s.shippingNote || "";
+    document.getElementById("s-reviews-enabled").checked = s.reviewsEnabled !== false;
     document.getElementById("s-payments").value = s.paymentMethods.join("\n");
     const a = s.announcement || {};
     document.getElementById("s-ann-enabled").checked = Boolean(a.enabled);
@@ -104,6 +111,11 @@
         tagline: document.getElementById("s-tagline").value.trim(),
         whatsappNumber: whatsapp,
         telegramUrl: document.getElementById("s-telegram").value.trim(),
+        facebookUrl: document.getElementById("s-facebook").value.trim(),
+        tiktokUrl: document.getElementById("s-tiktok").value.trim(),
+        shippingOpen: document.getElementById("s-shipping-open").checked,
+        shippingNote: document.getElementById("s-shipping-note").value.trim(),
+        reviewsEnabled: document.getElementById("s-reviews-enabled").checked,
         paymentMethods: payments.length ? payments : [...cfg.paymentMethods],
         announcement: {
           enabled: document.getElementById("s-ann-enabled").checked,
@@ -121,6 +133,128 @@
   });
 
   // ---------- الألعاب ----------
+
+  // ---------- صور العروض ----------
+  let promos = [];
+  async function loadPromos() {
+    try { promos = await window.StoreData.listPromoImages(); } catch (e) { promos = []; }
+    const box = document.getElementById("promos-list");
+    if (!box) return;
+    box.innerHTML = promos.length ? "" : '<p class="hint">لسه مفيش صور عروض مرفوعة.</p>';
+    promos.forEach((promo) => {
+      const el = document.createElement("div");
+      el.className = "offer-row" + (promo.active ? "" : " hidden-offer");
+      el.innerHTML = `<img class="promo-thumb" alt="">
+        <div class="offer-info"><b></b><span></span></div>
+        <div class="offer-actions">
+          <button class="btn btn-ghost btn-small" data-act="toggle" type="button"></button>
+          <button class="btn btn-red btn-small" data-act="delete" type="button">حذف</button>
+        </div>`;
+      el.querySelector(".promo-thumb").src = promo.image_url;
+      el.querySelector("b").textContent = promo.title || "صورة عرض";
+      const expired = promo.ends_at && new Date(promo.ends_at).getTime() <= Date.now();
+      el.querySelector("span").textContent =
+        (promo.active ? "ظاهرة في الموقع" : "مخفية") +
+        (promo.ends_at ? " · بتنتهي " + new Date(promo.ends_at).toLocaleString("ar-EG") + (expired ? " (انتهت)" : "") : " · من غير انتهاء");
+      const toggle = el.querySelector('[data-act="toggle"]');
+      toggle.textContent = promo.active ? "إخفاء" : "إظهار";
+      toggle.addEventListener("click", async () => {
+        await window.StoreData.updatePromoImage({ ...promo, active: !promo.active });
+        loadPromos();
+      });
+      el.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+        if (!confirm("حذف صورة العرض دي نهائيًا؟")) return;
+        await window.StoreData.deletePromoImage(promo);
+        loadPromos();
+      });
+      box.appendChild(el);
+    });
+  }
+
+  document.getElementById("p-expiry-enabled")?.addEventListener("change", (e) => {
+    document.getElementById("p-expiry-wrap").hidden = !e.target.checked;
+  });
+
+  document.getElementById("promo-upload-btn")?.addEventListener("click", async () => {
+    const fileInput = document.getElementById("p-file");
+    const title = document.getElementById("p-title").value.trim();
+    const status = document.getElementById("promo-status");
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) { setStatus(status, "اختاري صورة الأول.", false); return; }
+    setStatus(status, "جاري رفع الصورة...", true);
+    try {
+      const endsAt = document.getElementById("p-expiry-enabled").checked
+        ? (document.getElementById("p-ends").value || null) : null;
+      if (document.getElementById("p-expiry-enabled").checked && !endsAt) {
+        setStatus(status, "فعّلتي الانتهاء التلقائي، اختاري تاريخ الانتهاء الأول.", false); return;
+      }
+      await window.StoreData.uploadPromoImage(file, title, endsAt);
+      fileInput.value = "";
+      document.getElementById("p-title").value = "";
+      setStatus(status, "اترفعت الصورة وظهرت في الموقع ✅", true);
+      loadPromos();
+    } catch (err) {
+      console.error(err);
+      setStatus(status, "الرفع فشل. لو دي أول مرة، اتأكدي إن ملف إعداد صور العروض اتشغّل في Supabase.", false);
+    }
+  });
+
+
+  // ---------- التقييمات وسكرينات التنفيذ ----------
+  let reviews = [];
+  async function loadReviews() {
+    try { reviews = await window.StoreData.listReviews(); } catch (e) { reviews = []; }
+    const box = document.getElementById("reviews-list");
+    if (!box) return;
+    box.innerHTML = reviews.length ? "" : '<p class="hint">لسه مفيش سكرينات تنفيذ مرفوعة.</p>';
+    reviews.forEach((review) => {
+      const el = document.createElement("div");
+      el.className = "offer-row" + (review.active ? "" : " hidden-offer");
+      el.innerHTML = `<img class="promo-thumb" alt="">
+        <div class="offer-info"><b></b><span></span></div>
+        <div class="offer-actions">
+          <button class="btn btn-ghost btn-small" data-act="toggle" type="button"></button>
+          <button class="btn btn-red btn-small" data-act="delete" type="button">حذف</button>
+        </div>`;
+      el.querySelector(".promo-thumb").src = review.image_url;
+      el.querySelector("b").textContent = review.customer_name || "سكرين تنفيذ";
+      el.querySelector("span").textContent = (review.text || "") + (review.active ? " · ظاهر" : " · مخفي");
+      const toggle = el.querySelector('[data-act="toggle"]');
+      toggle.textContent = review.active ? "إخفاء" : "إظهار";
+      toggle.addEventListener("click", async () => {
+        await window.StoreData.updateReview({ ...review, active: !review.active });
+        loadReviews();
+      });
+      el.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+        if (!confirm("حذف السكرين ده نهائيًا؟")) return;
+        await window.StoreData.deleteReview(review);
+        loadReviews();
+      });
+      box.appendChild(el);
+    });
+  }
+
+  document.getElementById("review-upload-btn")?.addEventListener("click", async () => {
+    const fileInput = document.getElementById("r-file");
+    const status = document.getElementById("review-status");
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) { setStatus(status, "اختاري سكرين الأول.", false); return; }
+    setStatus(status, "جاري رفع السكرين...", true);
+    try {
+      await window.StoreData.uploadReview(file,
+        document.getElementById("r-name").value.trim(),
+        document.getElementById("r-text").value.trim());
+      fileInput.value = "";
+      document.getElementById("r-name").value = "";
+      document.getElementById("r-text").value = "";
+      setStatus(status, "اترفع السكرين وظهر في الموقع ✅", true);
+      loadReviews();
+    } catch (err) {
+      console.error(err);
+      setStatus(status, "الرفع فشل. لو دي أول مرة، اتأكدي إن ملف إعداد المميزات اتشغّل في Supabase.", false);
+    }
+  });
+
   async function loadGames() {
     try {
       games = await window.StoreData.listGames();
