@@ -384,3 +384,7 @@ header { background: linear-gradient(90deg, rgba(245,179,1,.10), rgba(11,14,20,.
 .offer-actions { flex-wrap: wrap; }
 .offer-actions .btn { min-height: 42px; }
 .panel { scroll-margin-top: 70px; }
+
+/* إلغاء زرار واتساب الهيدر - الزرار العائم كفاية */
+.nav-wa { display: none !important; }
+@media (max-width: 560px) { .nav { justify-content: center; } }
