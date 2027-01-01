@@ -46,7 +46,8 @@ window.STORE_CONFIG = {
     { id: "tiktok-coins", name: "عملات تيك توك", icon: "🎵", active: true, sort_order: 17 },
     { id: "yalla-ludo", name: "يلا لودو", icon: "🎲", active: true, sort_order: 18 },
     { id: "social-services", name: "خدمات السوشيال ميديا", icon: "📱", active: true, sort_order: 19 },
-    { id: "other-games", name: "لعبة أو تطبيق تاني", icon: "✨", active: true, sort_order: 20 }
+    { id: "mobile-legends", name: "موبايل ليجند", icon: "💎", active: true, sort_order: 20 },
+    { id: "other-games", name: "لعبة أو تطبيق تاني", icon: "✨", active: true, sort_order: 21 }
   ],
 
   categories: [
@@ -131,6 +132,13 @@ window.STORE_CONFIG = {
     {"id": "ff-210", "game": "free-fire", "category": "diamonds", "method": "id", "title": "210 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 150, "old_price": null, "badge": "", "active": true, "sort_order": 202},
     {"id": "ff-530", "game": "free-fire", "category": "diamonds", "method": "id", "title": "530 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 320, "old_price": null, "badge": "", "active": true, "sort_order": 203},
     {"id": "ff-1080", "game": "free-fire", "category": "diamonds", "method": "id", "title": "1080 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 650, "old_price": null, "badge": "", "active": true, "sort_order": 204},
-    {"id": "ff-2200", "game": "free-fire", "category": "diamonds", "method": "id", "title": "2200 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 1220, "old_price": null, "badge": "", "active": true, "sort_order": 205}
+    {"id": "ff-2200", "game": "free-fire", "category": "diamonds", "method": "id", "title": "2200 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 1220, "old_price": null, "badge": "", "active": true, "sort_order": 205},
+    {"id": "ml-56", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "56 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 70, "old_price": null, "badge": "", "active": true, "sort_order": 211},
+    {"id": "ml-275", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "275 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 320, "old_price": null, "badge": "", "active": true, "sort_order": 212},
+    {"id": "ml-571", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "571 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 600, "old_price": null, "badge": "", "active": true, "sort_order": 213},
+    {"id": "ml-1167", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "1167 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 1250, "old_price": null, "badge": "", "active": true, "sort_order": 214},
+    {"id": "ml-1783", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "1783 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 1750, "old_price": null, "badge": "", "active": true, "sort_order": 215},
+    {"id": "ml-3005", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "3005 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 2840, "old_price": null, "badge": "", "active": true, "sort_order": 216},
+    {"id": "ml-4007", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "4007 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 4520, "old_price": null, "badge": "", "active": true, "sort_order": 217}
   ]
 };
