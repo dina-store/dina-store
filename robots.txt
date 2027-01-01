@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://creativ-1020.github.io/dina-store/sitemap.xml
+Sitemap: https://dina-store.github.io/dina-store/sitemap.xml
