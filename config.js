@@ -54,7 +54,8 @@ window.STORE_CONFIG = {
     { id: "prime", label: "عروض البرايم" },
     { id: "prosperity", label: "عروض الازدهار" },
     { id: "prize-path", label: "طريق الجائزة" },
-    { id: "special", label: "عروض خاصة" }
+    { id: "special", label: "عروض خاصة" },
+    { id: "diamonds", label: "جواهر" }
   ],
   methods: [
     { id: "id", label: "بالـ ID" },
@@ -125,6 +126,11 @@ window.STORE_CONFIG = {
     {"id": "special-25000-27000", "game": "pubg-global", "category": "special", "method": "account", "title": "من 25000 إلى 27000 يوسي", "details": "الشحنات بتتحسب في عرض الشراء 1500 / 3000 / 6000 / 12000 / 18000. اليوسي الزيادة حسب حظ الأكونت، وملوش علاقة بيوسي عرض الشراء. متاح التكرار شحنة كل يوم، ومتكنش شاحن لنفسك قبلها بـ24 ساعة عشان تستفيد بالزيادة. ممنوع الاستعجال.", "uc": 0, "bonus": 0, "price": 15100, "old_price": null, "badge": "عرض خاص 🔥", "active": true, "sort_order": -4},
     {"id": "gift-325", "game": "pubg-global", "category": "special", "method": "account", "title": "325 يوسي — هدايا الشراء", "details": "بمناسبة إن هدايا الشراء قربت تخلص، الحقوا العرض قبل ما يفوتكم. ممنوع الاستعجال.", "uc": 325, "bonus": 0, "price": 220, "old_price": null, "badge": "قرب يخلص ⏰", "active": true, "sort_order": -3},
     {"id": "gift-660", "game": "pubg-global", "category": "special", "method": "account", "title": "660 يوسي — هدايا الشراء", "details": "بمناسبة إن هدايا الشراء قربت تخلص، الحقوا العرض قبل ما يفوتكم. ممنوع الاستعجال.", "uc": 660, "bonus": 0, "price": 435, "old_price": null, "badge": "قرب يخلص ⏰", "active": true, "sort_order": -2},
-    {"id": "gift-975", "game": "pubg-global", "category": "special", "method": "account", "title": "975 يوسي — هدايا الشراء", "details": "بمناسبة إن هدايا الشراء قربت تخلص، الحقوا العرض قبل ما يفوتكم. ممنوع الاستعجال.", "uc": 975, "bonus": 0, "price": 645, "old_price": null, "badge": "قرب يخلص ⏰", "active": true, "sort_order": -1}
+    {"id": "gift-975", "game": "pubg-global", "category": "special", "method": "account", "title": "975 يوسي — هدايا الشراء", "details": "بمناسبة إن هدايا الشراء قربت تخلص، الحقوا العرض قبل ما يفوتكم. ممنوع الاستعجال.", "uc": 975, "bonus": 0, "price": 645, "old_price": null, "badge": "قرب يخلص ⏰", "active": true, "sort_order": -1},
+    {"id": "ff-100", "game": "free-fire", "category": "diamonds", "method": "id", "title": "100 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 70, "old_price": null, "badge": "", "active": true, "sort_order": 201},
+    {"id": "ff-210", "game": "free-fire", "category": "diamonds", "method": "id", "title": "210 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 150, "old_price": null, "badge": "", "active": true, "sort_order": 202},
+    {"id": "ff-530", "game": "free-fire", "category": "diamonds", "method": "id", "title": "530 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 320, "old_price": null, "badge": "", "active": true, "sort_order": 203},
+    {"id": "ff-1080", "game": "free-fire", "category": "diamonds", "method": "id", "title": "1080 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 650, "old_price": null, "badge": "", "active": true, "sort_order": 204},
+    {"id": "ff-2200", "game": "free-fire", "category": "diamonds", "method": "id", "title": "2200 جوهرة 💎", "details": "", "uc": 0, "bonus": 0, "price": 1220, "old_price": null, "badge": "", "active": true, "sort_order": 205}
   ]
 };
