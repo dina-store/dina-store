@@ -56,12 +56,15 @@ window.STORE_CONFIG = {
     { id: "prosperity", label: "عروض الازدهار" },
     { id: "prize-path", label: "طريق الجائزة" },
     { id: "special", label: "عروض خاصة" },
-    { id: "diamonds", label: "جواهر" }
+    { id: "diamonds", label: "جواهر" },
+    { id: "robux", label: "روبوكس" },
+    { id: "subscriptions", label: "اشتراكات" }
   ],
   methods: [
     { id: "id", label: "بالـ ID" },
     { id: "qr", label: "بالأكونت QR" },
     { id: "account", label: "بالأكونت" },
+    { id: "username", label: "باسم المستخدم" },
     { id: "gift", label: "إرسال للعميل" }
   ],
 
@@ -139,6 +142,18 @@ window.STORE_CONFIG = {
     {"id": "ml-1167", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "1167 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 1250, "old_price": null, "badge": "", "active": true, "sort_order": 214},
     {"id": "ml-1783", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "1783 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 1750, "old_price": null, "badge": "", "active": true, "sort_order": 215},
     {"id": "ml-3005", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "3005 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 2840, "old_price": null, "badge": "", "active": true, "sort_order": 216},
-    {"id": "ml-4007", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "4007 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 4520, "old_price": null, "badge": "", "active": true, "sort_order": 217}
+    {"id": "ml-4007", "game": "mobile-legends", "category": "diamonds", "method": "id", "title": "4007 جوهرة 💎", "details": "ابعت الـ ID والسيرفر على واتساب", "uc": 0, "bonus": 0, "price": 4520, "old_price": null, "badge": "", "active": true, "sort_order": 217},
+    {"id": "rbx-40", "game": "roblox", "category": "robux", "method": "username", "title": "40 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 35, "old_price": null, "badge": "", "active": true, "sort_order": 221},
+    {"id": "rbx-80", "game": "roblox", "category": "robux", "method": "username", "title": "80 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 65, "old_price": null, "badge": "", "active": true, "sort_order": 222},
+    {"id": "rbx-200", "game": "roblox", "category": "robux", "method": "username", "title": "200 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 160, "old_price": null, "badge": "", "active": true, "sort_order": 223},
+    {"id": "rbx-400", "game": "roblox", "category": "robux", "method": "username", "title": "400 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 300, "old_price": null, "badge": "", "active": true, "sort_order": 224},
+    {"id": "rbx-1000", "game": "roblox", "category": "robux", "method": "username", "title": "1000 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 550, "old_price": null, "badge": "", "active": true, "sort_order": 225},
+    {"id": "rbx-1700", "game": "roblox", "category": "robux", "method": "username", "title": "1700 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 1250, "old_price": null, "badge": "", "active": true, "sort_order": 226},
+    {"id": "rbx-3150", "game": "roblox", "category": "robux", "method": "username", "title": "3150 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 1920, "old_price": null, "badge": "", "active": true, "sort_order": 227},
+    {"id": "rbx-4500", "game": "roblox", "category": "robux", "method": "username", "title": "4500 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 2720, "old_price": null, "badge": "", "active": true, "sort_order": 228},
+    {"id": "rbx-10000", "game": "roblox", "category": "robux", "method": "username", "title": "10000 روبوكس", "details": "ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 5100, "old_price": null, "badge": "", "active": true, "sort_order": 229},
+    {"id": "rbx-premium-5", "game": "roblox", "category": "subscriptions", "method": "username", "title": "اشتراك بلس 5 دولار 👑", "details": "Roblox Premium — ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 320, "old_price": null, "badge": "بريميوم 👑", "active": true, "sort_order": 231},
+    {"id": "rbx-premium-10", "game": "roblox", "category": "subscriptions", "method": "username", "title": "اشتراك بلس 10 دولار 👑", "details": "Roblox Premium — ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 620, "old_price": null, "badge": "بريميوم 👑", "active": true, "sort_order": 232},
+    {"id": "rbx-premium-16", "game": "roblox", "category": "subscriptions", "method": "username", "title": "اشتراك بلس 16 دولار 👑", "details": "Roblox Premium — ابعت اسم المستخدم على واتساب", "uc": 0, "bonus": 0, "price": 1000, "old_price": null, "badge": "بريميوم 👑", "active": true, "sort_order": 233}
   ]
 };

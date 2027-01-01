@@ -234,7 +234,7 @@
       `<b>${offer.title}</b><br>${gameName(offer.game || "pubg-global")} · ${categoryLabel(offer.category)} ${methodLabel(offer.method)}<br>` +
       (Number(offer.price) > 0 ? `الإجمالي: <b>${fmt(offer.price)} جنيه</b>` : `السعر: <b>حسب الفترة الحالية</b>`);
     document.querySelector('label[for="player-id"]').textContent =
-      (offer.method === "qr" || offer.method === "account") ? "ID اللاعب (اختياري لشحن الأكونت)" : "ID اللاعب *";
+      (offer.method === "qr" || offer.method === "account" || offer.method === "username") ? "ID اللاعب (اختياري)" : "ID اللاعب *";
     try {
       document.getElementById("player-id").value = localStorage.getItem("dina-player-id") || "";
       document.getElementById("player-name").value = localStorage.getItem("dina-player-name") || "";
@@ -255,7 +255,7 @@
     if (!selected) return;
     const playerId = document.getElementById("player-id").value.trim();
     const playerName = document.getElementById("player-name").value.trim();
-    if (selected.method !== "qr" && selected.method !== "account" && !/^\d{5,}$/.test(playerId)) {
+    if (selected.method !== "qr" && selected.method !== "account" && selected.method !== "username" && !/^\d{5,}$/.test(playerId)) {
       alert("من فضلك اكتب ID اللاعب صح (أرقام بس).");
       return;
     }
@@ -269,7 +269,7 @@
       `العرض: ${selected.title}`,
       `طريقة الشحن: ${methodLabel(selected.method)}`,
       Number(selected.price) > 0 ? `السعر: ${fmt(selected.price)} جنيه` : "السعر: عاوز أعرف سعر الفترة الحالية",
-      playerId ? `ID اللاعب: ${playerId}` : null,
+      playerId ? (selected.method === "username" ? `اسم المستخدم: ${playerId}` : `ID اللاعب: ${playerId}`) : null,
       playerName ? `الاسم في اللعبة: ${playerName}` : null,
       `طريقة الدفع: ${paymentSelect.value}`
     ].filter(Boolean);
@@ -307,7 +307,7 @@
       `اللعبة: ${gameName(gameId)}`,
       `اللي عاوز أشحنه: ${request}`,
       `طريقة الشحن المفضلة: ${document.getElementById("custom-method").value}`,
-      playerId ? `ID اللاعب: ${playerId}` : null,
+      playerId ? (selected.method === "username" ? `اسم المستخدم: ${playerId}` : `ID اللاعب: ${playerId}`) : null,
       playerName ? `الاسم في اللعبة: ${playerName}` : null,
       `طريقة الدفع: ${document.getElementById("custom-payment").value}`,
       "عاوز أعرف السعر والمتاح، شكرًا."
